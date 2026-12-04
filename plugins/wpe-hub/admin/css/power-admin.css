@@ -1,0 +1,1177 @@
+/**
+ * WP Engine Hub - Admin Styles
+ *
+ * Plugin-specific overrides on top of the WP Engine Design System.
+ *
+ * @package WPE_Hub
+ */
+
+/* ========================================
+   Page Transition Fade
+   ======================================== */
+
+.power-landing {
+	animation: power-page-fade-in 0.18s ease-out both;
+}
+
+@keyframes power-page-fade-in {
+	from { opacity: 0; }
+	to   { opacity: 1; }
+}
+
+.power-landing.is-navigating {
+	opacity: 0;
+	transition: opacity 0.12s ease-in;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.power-landing {
+		animation: none;
+	}
+
+	.power-landing.is-navigating {
+		opacity: 1;
+		transition: none;
+	}
+}
+
+/* ========================================
+   Settings Page Shell
+   ======================================== */
+
+/* Full-bleed container that covers WP admin chrome */
+.wrap .power-landing {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	width: auto;
+	min-height: 100vh;
+	background: var(--bg-page, #eef0f1);
+	margin: -10px -20px 0 -22px;
+}
+
+/* Hide WordPress admin footer on Power Overview (iwds app). */
+.toplevel_page_power-overview #wpfooter,
+.toplevel_page_power-settings #wpfooter {
+	display: none;
+}
+
+.toplevel_page_power-overview #wpbody-content,
+.toplevel_page_power-settings #wpbody-content {
+	padding-bottom: 0;
+}
+
+/* ========================================
+   Navigation Bar (uses design system pattern)
+   ======================================== */
+
+/* Reset nav margin — the parent .power-landing already handles edge bleed */
+.wrap .power-landing .wpe-navigation {
+	margin: 0;
+	min-width: 0;
+}
+
+/* Give the logo more breathing room on the left */
+.wrap .wpe-navigation__logo:has(.power-logo-horizontal) {
+	padding: var(--spacing-md, 8px) var(--spacing-xl, 16px);
+}
+
+/* Horizontal logo — override design system 40×40 square constraint */
+.wrap .wpe-navigation__logo img.power-logo-horizontal {
+	width: auto;
+	height: 56px;
+}
+
+
+/* Connection status indicator in nav bar */
+.power-nav__status {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	justify-content: center;
+	padding: var(--spacing-xs, 4px) var(--spacing-xl, 16px);
+	min-height: 40px;
+	color: var(--text-primary-inverted, #fff);
+	font-size: var(--text-md-size, 13px);
+	line-height: var(--text-md-leading, 20px);
+}
+
+.power-nav__status-row {
+	display: flex;
+	align-items: center;
+	gap: var(--spacing-xs, 4px);
+}
+
+.power-nav__status-label {
+	white-space: nowrap;
+}
+
+/* Project the site is registered to, beneath the status label */
+.power-nav__project {
+	font-size: var(--text-xs-size, 11px);
+	line-height: var(--text-xs-leading, 16px);
+	font-weight: var(--font-medium, 500);
+	color: var(--text-tertiary, #73858c);
+	white-space: nowrap;
+}
+
+/* Thin vertical divider between the status block and the Manage in Console button */
+.power-nav__separator {
+	flex-shrink: 0;
+	width: 1px;
+	height: 40px;
+	margin-right: var(--spacing-lg, 12px);
+	background: rgba(255, 255, 255, 0.1);
+}
+
+/* Console link in nav bar — ghost button on the dark nav surface */
+.power-nav__project-row {
+	display: flex;
+	align-items: center;
+	gap: var(--spacing-xs, 4px);
+}
+
+.power-nav__project-sep {
+	color: rgba(255, 255, 255, 0.3);
+	font-size: var(--text-xs-size, 11px);
+}
+
+.power-nav__disconnect-form {
+	display: contents;
+}
+
+.power-nav__disconnect-btn {
+	background: none;
+	border: none;
+	box-shadow: none;
+	color: rgba(255, 255, 255, 0.5);
+	cursor: pointer;
+	font-size: var(--text-sm-size, 12px);
+	font-weight: var(--font-semibold, 600);
+	line-height: var(--text-sm-leading, 18px);
+	padding: 0;
+	text-decoration: underline;
+	white-space: nowrap;
+}
+
+.power-nav__disconnect-btn:hover {
+	color: #fff;
+}
+
+.power-nav__disconnect-btn:focus {
+	color: #fff;
+	outline: none;
+}
+
+.power-nav__disconnect-btn:focus-visible {
+	outline: 2px solid rgba(255, 255, 255, 0.6);
+	outline-offset: 2px;
+}
+
+.power-nav__console-link,
+.power-nav__console-link:visited,
+.power-nav__console-link:active {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: var(--spacing-sm, 6px) var(--spacing-lg, 12px);
+	font-size: var(--text-sm-size, 12px);
+	font-weight: var(--font-semibold, 600);
+	color: rgba(255, 255, 255, 0.75);
+	text-decoration: none;
+	font-style: normal;
+	white-space: nowrap;
+	background: transparent;
+	border-radius: var(--radius-md, 8px);
+	transition: color var(--wpe-transition-base, 250ms ease-in-out),
+		background var(--wpe-transition-base, 250ms ease-in-out);
+}
+
+.power-nav__console-link:hover,
+.power-nav__console-link:focus {
+	color: #fff;
+	text-decoration: none;
+	background: rgba(0, 0, 0, 0.2);
+}
+
+/* ========================================
+   Status Dot
+   ======================================== */
+
+.power-status-dot {
+	width: 8px;
+	height: 8px;
+	border-radius: var(--radius-full, 9999px);
+	flex-shrink: 0;
+}
+
+.power-status-dot--connected {
+	background: #34c759;
+	box-shadow: 0 0 0 2px rgba(52, 199, 89, 0.3);
+	animation: power-pulse 2s ease-in-out infinite;
+}
+
+.power-status-dot--not-connected {
+	background: rgba(255, 255, 255, 0.4);
+}
+
+.power-status-dot--error {
+	background: #ff3b30;
+	box-shadow: 0 0 0 2px rgba(255, 59, 48, 0.3);
+}
+
+.power-status-dot--warning {
+	background: #ff9f0a;
+	box-shadow: 0 0 0 2px rgba(255, 159, 10, 0.3);
+}
+
+@keyframes power-pulse {
+	0%, 100% {
+		box-shadow: 0 0 0 2px rgba(52, 199, 89, 0.3);
+	}
+
+	50% {
+		box-shadow: 0 0 0 5px rgba(52, 199, 89, 0.08);
+	}
+}
+
+/* Installing chip pulse */
+.wpe-chip-pulse {
+	animation: power-chip-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes power-chip-pulse {
+	0%, 100% {
+		opacity: 1;
+	}
+
+	50% {
+		opacity: 0.55;
+	}
+}
+
+/* ========================================
+   Content Area
+   ======================================== */
+
+.power-content {
+	max-width: 1216px;
+	width: 100%;
+	margin: 0 auto;
+	padding: var(--spacing-3xl, 32px) var(--spacing-2xl, 24px) var(--spacing-5xl, 48px);
+}
+
+/* WordPress prints admin notices at the top of #wpbody-content, then common.js
+   relocates them below our header on load. Hide them in that initial spot to
+   avoid a flash. Guarded by body.js (WP swaps body.no-js → body.js before the
+   body paints) so notices still show if JS is disabled and can't relocate them.
+   The :not() guards match common.js, which leaves .inline/.below-h2 in place. */
+body.js #wpbody-content > .notice:not(.inline):not(.below-h2) {
+	display: none;
+}
+
+/* Suppress the WordPress AI plugin's own connector-approval notice on this
+   page. We render our own approval prompt (the Beta CTA "AI permissions" step)
+   here, so showing both would double up the same message. Hidden in every
+   position (pre- and post-relocation), unlike the flash-only rule above. The
+   stylesheet is enqueued only on Hub pages, so this never affects other admin
+   screens. */
+.ai-connector-approval-notice {
+	display: none;
+}
+
+/* Center relocated WP notices on the project-picker screen, where they land
+   directly in the full-bleed .wpe-auth-landing rather than a content column.
+   width: 100% keeps them a uniform width — as flex items, auto margins disable
+   stretch, so without it each notice would shrink to fit its own text. */
+.wrap .wpe-auth-landing > .notice {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 1216px;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+/* Top gap below the nav bar, matching .power-content padding on the connected
+   screen. Targets only the first relocated notice (after the hidden marker),
+   so there is no empty gap when no notices are present. */
+.wrap .wpe-auth-landing > .wp-header-end + .notice {
+	margin-top: var(--spacing-3xl, 32px);
+}
+
+/* Notice spacing */
+.power-content .wpe-notice {
+	margin-bottom: var(--spacing-xl, 16px);
+}
+
+.power-content .wpe-notice-title {
+	margin-top: 0;
+	margin-bottom: 0;
+}
+
+/* ========================================
+   Welcome Card (Not Connected)
+   ======================================== */
+
+.power-welcome {
+	text-align: center;
+	padding: var(--spacing-5xl, 48px) var(--spacing-3xl, 32px);
+}
+
+.power-welcome__heading {
+	font-size: var(--text-2xl-size, 20px);
+	line-height: var(--text-2xl-leading, 28px);
+	font-weight: var(--font-semibold, 600);
+	color: var(--text-primary, #1f2426);
+	margin: 0 0 var(--spacing-md, 8px) 0;
+	padding: 0;
+}
+
+.power-welcome__text {
+	font-size: var(--text-md-size, 13px);
+	line-height: var(--text-md-leading, 20px);
+	color: var(--text-secondary, #5b6c74);
+	margin: 0 0 var(--spacing-2xl, 24px) 0;
+	max-width: 480px;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+.power-welcome__actions {
+	margin-top: var(--spacing-xl, 16px);
+}
+
+/* ========================================
+   Hero Section (Unconnected State)
+   ======================================== */
+
+.power-hero {
+	position: relative;
+	background: var(--bg-primary, #ffffff);
+	border: 1px solid var(--border-tertiary, #eef0f1);
+	border-radius: var(--radius-lg, 12px);
+	overflow: hidden;
+	box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 4px 12px 0 rgba(0, 0, 0, 0.03);
+	animation: power-fade-in 0.5s ease-out both;
+}
+
+.power-hero__accent {
+	height: 4px;
+	background: linear-gradient(104deg, var(--wpe-color-teal-700, #0ecad4) 14.55%, var(--wpe-color-purple-700, #7a45e5) 115.76%);
+}
+
+.power-hero__body {
+	text-align: center;
+	padding: var(--spacing-6xl, 64px) var(--spacing-3xl, 32px) var(--spacing-5xl, 48px);
+}
+
+.power-hero__heading {
+	font-size: var(--text-4xl-size, 32px);
+	line-height: var(--text-4xl-leading, 40px);
+	font-weight: var(--font-bold, 700);
+	color: var(--text-primary, #1f2426);
+	margin: 0 0 var(--spacing-lg, 12px) 0;
+	padding: 0;
+	letter-spacing: -0.5px;
+}
+
+.power-hero__text {
+	font-size: var(--text-lg-size, 15px);
+	line-height: var(--text-lg-leading, 22px);
+	color: var(--text-secondary, #5b6c74);
+	margin: 0 auto var(--spacing-3xl, 32px) auto;
+	max-width: 520px;
+}
+
+.power-hero__actions {
+	margin-bottom: var(--spacing-2xl, 24px);
+}
+
+.power-hero__trust {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--spacing-md, 8px);
+	font-size: var(--text-sm-size, 12px);
+	line-height: var(--text-sm-leading, 18px);
+	color: var(--text-tertiary, #73858c);
+	margin: 0;
+}
+
+.power-hero__trust-icon {
+	width: 14px;
+	height: 14px;
+	flex-shrink: 0;
+	color: var(--wpe-color-green-700, #04ba6e);
+}
+
+/* ========================================
+   Beta CTA: Welcome Checklist (Connected State)
+   ======================================== */
+
+.power-beta-cta {
+	position: relative;
+	background: var(--bg-primary, #ffffff);
+	border: 1px solid var(--border-tertiary, #eef0f1);
+	border-radius: var(--radius-lg, 12px);
+	overflow: hidden;
+	box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 4px 12px 0 rgba(0, 0, 0, 0.03);
+	margin-bottom: var(--spacing-2xl, 24px);
+	animation: power-fade-in 0.5s ease-out both;
+}
+
+.power-beta-cta--dismissing {
+	opacity: 0;
+	transition: opacity 200ms ease-in-out;
+}
+
+/* Background wash from the design: a faint blue→purple radial tint anchored at
+   the top-left, overlaid with a left-transparent → right-white linear gradient
+   so the right side reads as plain white. */
+.power-beta-cta__visual {
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	pointer-events: none;
+	background:
+		linear-gradient(90deg, rgba(255, 255, 255, 0) 5%, rgb(255, 255, 255) 100%),
+		radial-gradient(120% 120% at 0% 0%, rgba(241, 247, 253, 0.4) 0%, rgba(242, 235, 255, 0.4) 100%);
+}
+
+.power-beta-cta__dismiss {
+	position: absolute;
+	z-index: 2;
+	top: var(--spacing-lg, 12px);
+	right: var(--spacing-lg, 12px);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	padding: 0;
+	background: none;
+	border: none;
+	border-radius: var(--radius-md, 8px);
+	color: var(--text-tertiary, #73858c);
+	cursor: pointer;
+	opacity: 0.7;
+	transition: opacity var(--wpe-transition-fast, 150ms ease-in-out), background var(--wpe-transition-fast, 150ms ease-in-out);
+}
+
+.power-beta-cta__dismiss:hover {
+	opacity: 1;
+	background: var(--bg-secondary, #f6f8f9);
+}
+
+.power-beta-cta__dismiss svg {
+	width: 18px;
+	height: 18px;
+	fill: currentColor;
+}
+
+/* Centered content column over the glow. */
+.power-beta-cta__body {
+	position: relative;
+	z-index: 1;
+	width: 100%;
+	max-width: 880px;
+	margin: 0 auto;
+	padding: var(--spacing-6xl, 64px) var(--spacing-5xl, 48px);
+}
+
+/* Header: AI icon + heading */
+.power-beta-cta__header {
+	display: flex;
+	align-items: center;
+	gap: var(--spacing-lg, 12px);
+	margin-bottom: var(--spacing-lg, 12px);
+}
+
+.power-beta-cta__header-icon {
+	width: 24px;
+	height: 24px;
+	min-width: 24px;
+	min-height: 24px;
+	color: var(--text-ai, #663abf);
+}
+
+.power-beta-cta__heading {
+	font-size: var(--text-2xl-size, 20px);
+	line-height: var(--text-2xl-leading, 28px);
+	font-weight: var(--font-medium, 500);
+	color: var(--text-primary, #1f2426);
+	margin: 0;
+	padding: 0;
+}
+
+.power-beta-cta__desc {
+	font-size: var(--text-xl-size, 18px);
+	line-height: var(--text-xl-leading, 26px);
+	color: var(--text-primary, #1f2426);
+	margin: 0 0 var(--spacing-lg, 12px) 0;
+}
+
+.power-beta-cta__desc strong {
+	font-weight: var(--font-medium, 500);
+}
+
+.power-beta-cta__subhead {
+	font-size: var(--text-lg-size, 15px);
+	line-height: var(--text-lg-leading, 22px);
+	color: var(--text-secondary, #5b6c74);
+	margin: 0 0 var(--spacing-2xl, 24px) 0;
+}
+
+/* Steps/Checklist: bordered container with divided rows. */
+.power-beta-cta__steps {
+	counter-reset: wpe-step;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	background: var(--bg-primary, #ffffff);
+	border: 1px solid var(--border-secondary, #e2e6e8);
+	border-radius: var(--radius-lg, 12px);
+	overflow: hidden;
+}
+
+.power-beta-cta__step {
+	counter-increment: wpe-step;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--spacing-xl, 16px);
+	min-height: 72px;
+	padding: var(--spacing-lg, 12px) var(--spacing-2xl, 24px);
+	border-bottom: 1px solid var(--border-tertiary, #eef0f1);
+}
+
+.power-beta-cta__step:last-child {
+	border-bottom: 0;
+}
+
+.power-beta-cta__step-text {
+	display: flex;
+	flex-direction: column;
+	gap: var(--spacing-xs, 4px);
+	min-width: 1px;
+}
+
+.power-beta-cta__step-title {
+	font-size: 14px;
+	line-height: 1.4;
+	color: var(--text-primary, #1f2426);
+}
+
+.power-beta-cta__step-title::before {
+	content: counter(wpe-step) ". ";
+}
+
+.power-beta-cta__step-sub {
+	padding-left: 18px;
+	font-size: var(--text-sm-size, 12px);
+	line-height: var(--text-sm-leading, 18px);
+	color: var(--text-tertiary, #73858c);
+}
+
+.power-beta-cta__step-action {
+	display: flex;
+	align-items: center;
+	flex-shrink: 0;
+}
+
+/* Footnote linking to the Power API docs. */
+.power-beta-cta__footnote {
+	margin: var(--spacing-2xl, 24px) 0 0 0;
+	padding: 0;
+	font-size: var(--text-md-size, 13px);
+	line-height: var(--text-md-leading, 20px);
+	font-style: italic;
+	text-align: center;
+	color: var(--text-primary, #1f2426);
+}
+
+.power-beta-cta__footnote a {
+	color: var(--text-action, #0059b2);
+}
+
+/* Completion card shown in place of the checklist once every step is done. */
+.power-beta-cta__all-set {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: var(--spacing-xl, 16px);
+	min-height: 72px;
+	padding: var(--spacing-2xl, 24px);
+	text-align: center;
+}
+
+.power-beta-cta__all-set-icon {
+	display: inline-flex;
+	color: var(--text-success, #037c49);
+}
+
+.power-beta-cta__all-set-icon svg {
+	width: 28px;
+	height: 28px;
+}
+
+.power-beta-cta__all-set-text {
+	display: flex;
+	flex-direction: column;
+	gap: var(--spacing-xs, 4px);
+	align-items: center;
+}
+
+.power-beta-cta__all-set-title {
+	margin: 0;
+	padding: 0;
+	font-size: var(--text-xl-size, 18px);
+	line-height: var(--text-xl-leading, 26px);
+	color: var(--text-primary, #1f2426);
+}
+
+.power-beta-cta__all-set-sub {
+	margin: 0;
+	padding: 0;
+	max-width: 560px;
+	font-size: var(--text-sm-size, 12px);
+	line-height: var(--text-sm-leading, 18px);
+	color: var(--text-secondary, #5b6c74);
+}
+
+/* Trailing download icon on the install button. */
+.power-beta-cta__btn-icon {
+	width: 14px;
+	height: 14px;
+	flex-shrink: 0;
+	margin-left: var(--spacing-xs, 4px);
+}
+
+.power-beta-cta__btn.wpe-button.is-busy {
+	opacity: 0.85;
+	pointer-events: none;
+}
+
+.power-beta-cta__btn.is-busy .power-beta-cta__btn-icon {
+	display: none;
+}
+
+/* Inline loader shown on the install/activate button while it works. */
+.power-beta-cta__spinner {
+	display: none;
+	width: 14px;
+	height: 14px;
+	margin-right: var(--spacing-sm, 4px);
+	border: 2px solid currentColor;
+	border-right-color: transparent;
+	border-radius: 50%;
+	flex-shrink: 0;
+	animation: power-spin 0.6s linear infinite;
+}
+
+.power-beta-cta__btn.is-busy .power-beta-cta__spinner {
+	display: inline-block;
+}
+
+@keyframes power-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+/* ========================================
+   Preview Section (Unconnected State)
+   ======================================== */
+
+.power-preview {
+	margin-top: var(--spacing-3xl, 32px);
+}
+
+.power-preview__label {
+	font-size: var(--text-sm-size, 12px);
+	line-height: var(--text-sm-leading, 18px);
+	font-weight: var(--font-medium, 500);
+	color: var(--text-tertiary, #73858c);
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+	margin: 0 0 var(--spacing-xl, 16px) 0;
+	padding: 0;
+}
+
+/* Preview grid: slightly faded to show these are locked */
+.wpe-services-grid--preview {
+	opacity: 0.55;
+	transition: opacity var(--wpe-transition-base, 250ms ease-in-out);
+}
+
+.wpe-services-grid--preview:hover {
+	opacity: 0.75;
+}
+
+/* Preview cards: entrance animation */
+.wpe-services-grid--preview .power-preview-card {
+	animation: power-slide-up 0.4s ease-out both;
+}
+
+.wpe-services-grid--preview .power-preview-card:nth-child(1) { animation-delay: 0.15s; }
+.wpe-services-grid--preview .power-preview-card:nth-child(2) { animation-delay: 0.2s; }
+.wpe-services-grid--preview .power-preview-card:nth-child(3) { animation-delay: 0.25s; }
+.wpe-services-grid--preview .power-preview-card:nth-child(4) { animation-delay: 0.3s; }
+.wpe-services-grid--preview .power-preview-card:nth-child(5) { animation-delay: 0.35s; }
+.wpe-services-grid--preview .power-preview-card:nth-child(6) { animation-delay: 0.4s; }
+.wpe-services-grid--preview .power-preview-card:nth-child(7) { animation-delay: 0.45s; }
+
+/* Hero entrance animation */
+
+@keyframes power-fade-in {
+	from {
+		opacity: 0;
+		transform: translateY(8px);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+/* Card with internal padding */
+.power-card {
+	padding: var(--spacing-3xl, 32px);
+}
+
+.power-card__title {
+	font-size: var(--text-xl-size, 18px);
+	line-height: var(--text-xl-leading, 26px);
+	font-weight: var(--font-semibold, 600);
+	margin: 0 0 var(--spacing-md, 8px) 0;
+	padding: 0;
+}
+
+.power-card__description {
+	margin: 0 0 var(--spacing-xl, 16px) 0;
+}
+
+/* Error/retry card within welcome state */
+.power-welcome--error {
+	text-align: left;
+	padding: var(--spacing-3xl, 32px);
+}
+
+.power-welcome--error .power-connection__row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--spacing-xl, 16px);
+}
+
+.power-welcome--error .power-connection__info {
+	display: flex;
+	align-items: center;
+	gap: var(--spacing-lg, 12px);
+}
+
+.power-connection__title {
+	font-size: var(--text-lg-size, 15px);
+	line-height: var(--text-lg-leading, 22px);
+	font-weight: var(--font-semibold, 600);
+	color: var(--text-primary, #1f2426);
+	margin: 0;
+	padding: 0;
+}
+
+.power-connection__subtitle {
+	font-size: var(--text-sm-size, 12px);
+	line-height: var(--text-sm-leading, 18px);
+	color: var(--text-secondary, #5b6c74);
+	margin: var(--spacing-xs, 4px) 0 0 0;
+}
+
+/* Larger status dot used within cards */
+.power-status-dot--lg {
+	width: 10px;
+	height: 10px;
+}
+
+/* ========================================
+   Connected: Disconnect Bar
+   ======================================== */
+
+.power-disconnect-bar {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	margin-top: var(--spacing-3xl, 32px);
+}
+
+/* ========================================
+   Services Section
+   ======================================== */
+
+.power-section__title {
+	font-size: var(--text-xl-size, 18px);
+	line-height: var(--text-xl-leading, 26px);
+	font-weight: var(--font-semibold, 600);
+	color: var(--text-primary, #1f2426);
+	margin: 0 0 var(--spacing-xl, 16px) 0;
+	padding: 0;
+}
+
+/* ========================================
+   Services Grid
+   ======================================== */
+
+.wpe-services-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+	gap: var(--spacing-xl, 16px);
+}
+
+/* ========================================
+   Service Cards (extends design system nav-card-prominent)
+   ======================================== */
+
+/* Entrance animation for grid items */
+.wpe-services-grid .wpe-nav-card-prominent {
+	animation: power-slide-up 0.4s ease-out both;
+	cursor: default;
+	/* Top-align content so button-less cards line up their icon/title/chip
+	   with the active cards (whose footer is pinned to the bottom). */
+	justify-content: flex-start;
+}
+
+/* Active (toggleable) cards sit on white with a subtle lift; coming-soon
+   cards stay on the muted base background. */
+.wpe-services-grid .power-service-card:not(.wpe-nav-card-locked) {
+	background: var(--bg-primary, #ffffff);
+	box-shadow: 0 2px 2px rgba(31, 36, 38, 0.05);
+}
+
+/* Deep-link highlight (added by power-admin.js when arriving via a
+   "#power-service-<slug>" link): a brand-blue ring that pulses a few times
+   then fades, drawing the eye to the targeted card. */
+.wpe-services-grid .power-service-card.is-highlighted {
+	animation: power-card-highlight 0.8s ease-out 3;
+	border-radius: 12px;
+}
+
+@keyframes power-card-highlight {
+	0% {
+		box-shadow: 0 0 0 0 rgba(14, 122, 254, 0.5);
+	}
+	100% {
+		box-shadow: 0 0 0 8px rgba(14, 122, 254, 0);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	/* No pulse; hold a static ring for the highlight window instead. */
+	.wpe-services-grid .power-service-card.is-highlighted {
+		animation: none;
+		box-shadow: 0 0 0 2px rgba(14, 122, 254, 0.6);
+	}
+}
+
+/* Staggered grid item animation */
+.wpe-services-grid .wpe-nav-card-prominent:nth-child(1) { animation-delay: 0.05s; }
+.wpe-services-grid .wpe-nav-card-prominent:nth-child(2) { animation-delay: 0.1s; }
+.wpe-services-grid .wpe-nav-card-prominent:nth-child(3) { animation-delay: 0.15s; }
+.wpe-services-grid .wpe-nav-card-prominent:nth-child(4) { animation-delay: 0.2s; }
+.wpe-services-grid .wpe-nav-card-prominent:nth-child(5) { animation-delay: 0.25s; }
+.wpe-services-grid .wpe-nav-card-prominent:nth-child(6) { animation-delay: 0.3s; }
+.wpe-services-grid .wpe-nav-card-prominent:nth-child(7) { animation-delay: 0.35s; }
+
+
+/* ========================================
+   Service Card Icon Badge
+   ======================================== */
+
+/* Circular tinted badge behind each service icon. */
+.wpe-nav-card__icon-badge {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+	background: var(--bg-brand-muted, #e6f0fb);
+	border: 1px solid var(--border-brand-muted, #aacef1);
+}
+
+/* Coming-soon (locked) and disabled cards: muted gray badge. */
+.wpe-nav-card-locked .wpe-nav-card__icon-badge,
+.power-service-card--disabled .wpe-nav-card__icon-badge {
+	background: var(--bg-disabled, #f8f9fa);
+	border-color: var(--border-disabled, #e2e6e8);
+}
+
+/* Enabled-chip check: shrink below the base .wpe-icon 18px min so it sits
+   proportionally with the chip text (override all four dimensions). */
+.wpe-services-grid .wpe-chip .wpe-icon-check {
+	width: 12px;
+	height: 12px;
+	min-width: 12px;
+	min-height: 12px;
+}
+
+/* Action-button arrow icon: match the small-button 14px (the base .wpe-icon
+   18px min-width would otherwise floor it larger). */
+.wpe-services-grid .wpe-button .wpe-icon {
+	width: 14px;
+	height: 14px;
+	min-width: 14px;
+	min-height: 14px;
+}
+
+/* ========================================
+   Console Link (inactive service cards)
+   ======================================== */
+
+.power-console-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	font-size: 12px;
+	font-weight: 500;
+	color: var(--text-brand, #006bd6);
+	text-decoration: none;
+}
+
+.power-console-link:hover {
+	opacity: 0.7;
+}
+
+/* ========================================
+   API Docs Link (active service cards)
+   ======================================== */
+
+.wpe-nav-card__footer {
+	width: 100%;
+}
+
+.power-docs-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 12px;
+	font-weight: 500;
+	color: var(--text-brand, #006bd6);
+	text-decoration: none;
+}
+
+.power-docs-link:hover {
+	opacity: 0.7;
+}
+
+/* ========================================
+   Service Card Toggle Footer
+   ======================================== */
+
+/* Two-up footer: primary action (left) and enable/disable control (right). */
+.wpe-nav-card__footer.power-card-actions {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--spacing-md, 8px);
+	margin-top: auto;
+}
+
+/* The toggle form must not introduce its own block spacing. */
+.power-card-toggle-form {
+	margin: 0;
+}
+
+/* Arrow icon sits inline with the action label. */
+.power-card-action {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+
+/* Disabled toggle cards read as muted but remain interactive. */
+.power-service-card--disabled .wpe-nav-card__icon {
+	color: var(--icon-disabled, #b6c0c5);
+}
+
+/* ========================================
+   Slide-up Entrance Animation
+   ======================================== */
+
+@keyframes power-slide-up {
+	from {
+		opacity: 0;
+		transform: translateY(16px);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+/* ========================================
+   Reduced Motion
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+	.wpe-services-grid .wpe-nav-card-prominent {
+		animation: none;
+	}
+
+	.power-status-dot--connected {
+		animation: none;
+	}
+
+	.wrap .power-hero {
+		animation: none;
+	}
+
+	.power-beta-cta {
+		animation: none;
+	}
+
+	.wpe-services-grid--preview .power-preview-card {
+		animation: none;
+	}
+}
+
+.wpe-reduced-motion .wpe-services-grid .wpe-nav-card-prominent {
+	animation: none;
+}
+
+.wpe-reduced-motion .power-status-dot--connected {
+	animation: none;
+}
+
+.wpe-reduced-motion .power-hero {
+	animation: none;
+}
+
+.wpe-reduced-motion .power-beta-cta {
+	animation: none;
+}
+
+.wpe-reduced-motion .wpe-services-grid--preview .power-preview-card {
+	animation: none;
+}
+
+/* ========================================
+   Responsive
+   ======================================== */
+
+@media (max-width: 782px) {
+	.wpe-services-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.power-welcome--error .power-connection__row {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	.power-hero__body {
+		padding: var(--spacing-4xl, 40px) var(--spacing-2xl, 24px) var(--spacing-3xl, 32px);
+	}
+
+	.power-hero__heading {
+		font-size: var(--text-3xl-size, 26px);
+		line-height: var(--text-3xl-leading, 34px);
+	}
+
+	.power-beta-cta__body {
+		padding: var(--spacing-3xl, 32px) var(--spacing-xl, 16px);
+	}
+
+	/* Stack each step's action below its text so neither is cramped. */
+	.power-beta-cta__step {
+		flex-direction: column;
+		align-items: stretch;
+		gap: var(--spacing-md, 8px);
+	}
+
+	.power-beta-cta__step-action {
+		padding-left: 18px;
+	}
+}
+
+/* ========================================
+   Debug Modal
+   ======================================== */
+
+.power-debug-tabs {
+	display: flex;
+	gap: var(--spacing-sm, 4px);
+	margin-bottom: var(--spacing-xl, 16px);
+	border-bottom: 1px solid var(--border-subtle, #e3e8ea);
+	padding-bottom: var(--spacing-sm, 4px);
+}
+
+.power-debug-tabs__tab {
+	appearance: none;
+	background: transparent;
+	border: 0;
+	border-bottom: 2px solid transparent;
+	color: var(--text-secondary, #5c727a);
+	cursor: pointer;
+	font: inherit;
+	font-size: var(--text-sm-size, 12px);
+	font-weight: var(--font-medium, 500);
+	margin: 0;
+	padding: var(--spacing-sm, 4px) var(--spacing-md, 8px);
+}
+
+.power-debug-tabs__tab--active {
+	border-bottom-color: var(--border-brand, #106d9d);
+	color: var(--text-primary, #1d2327);
+}
+
+.power-debug-panel {
+	display: none;
+}
+
+.power-debug-panel--active {
+	display: block;
+}
+
+/* Section headings */
+.power-debug__heading {
+	font-size: var(--text-sm-size, 12px);
+	font-weight: var(--font-medium, 500);
+	color: var(--text-tertiary, #73858c);
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+	margin: var(--spacing-xl, 16px) 0 var(--spacing-sm, 4px);
+	padding: 0;
+}
+
+.power-debug__heading:first-child {
+	margin-top: 0;
+}
+
+/* Prevent flex children from shrinking in the scrollable modal body */
+.power-debug > * {
+	flex-shrink: 0;
+}
+
+/* Empty value styling */
+.power-debug-empty {
+	color: var(--text-placeholder, #b6c0c5);
+	font-style: italic;
+}
+
+/* PEM key block */
+.power-debug pre {
+	font-size: var(--text-xs-size, 11px);
+	flex-shrink: 0;
+	overflow-y: auto;
+	max-height: 200px;
+}
+
+/* Bouncer-aligned brand overrides for the wpe-auth-core picker.
+   Picker source lives in lib/php/wpe-auth-core/. */
+.wpe-auth-picker {
+	--wpe-auth-picker-button-bg: #106d9d;
+	--wpe-auth-picker-button-bg-hover: #005c8b;
+	--wpe-auth-picker-select-max-width: 410px;
+}

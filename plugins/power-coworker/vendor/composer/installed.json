@@ -1,0 +1,35 @@
+{
+    "packages": [
+        {
+            "name": "wpengine/base",
+            "version": "0.2.2",
+            "version_normalized": "0.2.2.0",
+            "dist": {
+                "type": "path",
+                "url": "../../lib/base",
+                "reference": "8748360c5dbe98f67d023c46fe8fe8fcfb11b69a"
+            },
+            "require": {
+                "php": "^7.4 || ^8.0"
+            },
+            "type": "library",
+            "installation-source": "dist",
+            "autoload": {
+                "files": [
+                    "base-loader.php"
+                ]
+            },
+            "license": [
+                "proprietary"
+            ],
+            "description": "Shared Power base library (sidebar, hub gate, PIS hub installer) for WordPress plugins.",
+            "transport-options": {
+                "symlink": false,
+                "relative": true
+            },
+            "install-path": "../wpengine/base"
+        }
+    ],
+    "dev": false,
+    "dev-package-names": []
+}

@@ -1,0 +1,15 @@
+{
+    "name": "wpengine/base",
+    "description": "Shared Power base library (sidebar, hub gate, PIS hub installer) for WordPress plugins.",
+    "type": "library",
+    "license": "proprietary",
+    "version": "0.2.2",
+    "autoload": {
+        "files": [
+            "base-loader.php"
+        ]
+    },
+    "require": {
+        "php": "^7.4 || ^8.0"
+    }
+}

@@ -1,0 +1,26 @@
+/**
+ * Power Coworker — admin shell overrides.
+ *
+ * @package Power_Coworker
+ */
+
+/* WP core absolutely positions #wpfooter at the bottom of #wpbody; hide it on
+   the full-screen Coworker app page. The body class is appended in PHP so this
+   works whether the page is registered standalone or as a Hub submenu. */
+.power-coworker-page #wpfooter {
+	display: none;
+}
+
+.power-coworker-page #wpbody-content {
+	padding-bottom: 0;
+}
+
+/* Remove WP core's content gutter so the Coworker page header, session sidebar
+   and chat run flush to the admin menu. `pds-react`'s global sheet did this for
+   every PDS page (`#wpcontent:has(.wp-engine-plugin-design-system)`); `iwds`
+   ships no WordPress-admin resets, so the page that wants the takeover asks for
+   it. Scoped to the body class, so the always-on popout's stylesheet cannot
+   strip the gutter from unrelated admin screens. */
+.power-coworker-page #wpcontent {
+	padding-left: 0;
+}

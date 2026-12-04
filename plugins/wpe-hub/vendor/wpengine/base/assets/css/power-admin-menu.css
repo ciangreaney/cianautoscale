@@ -1,0 +1,27 @@
+/**
+ * Power top-level admin menu icon states.
+ *
+ * The icon is registered as a base64 SVG data URI, so WordPress paints it as a
+ * background on `div.wp-menu-image.svg`. Core defaults to `background-size:
+ * 20px auto` and `background-position: center`; we nudge the size down because
+ * our artwork fills the cropped viewBox edge-to-edge while dashicon glyphs carry
+ * optical padding inside the same 20px slot.
+ *
+ * Selectors are anchored on the `#adminmenu` list item id, not the
+ * `toplevel_page_power-overview` class: WordPress also puts that class on
+ * `<body>` while a Power page is open, so a class-based descendant selector
+ * would restyle every other plugin's menu icon on our own screens.
+ */
+
+#adminmenu li#toplevel_page_power-overview div.wp-menu-image.svg {
+	background-size: 18px auto;
+}
+
+/**
+ * "Light" is the one core admin colour scheme with a pale menu, where a light
+ * logomark would be invisible. Its own icons are dark grey, so invert ours to
+ * match; the fill is flat, and the element holds nothing but the background.
+ */
+.admin-color-light #adminmenu li#toplevel_page_power-overview div.wp-menu-image.svg {
+	filter: invert(1);
+}

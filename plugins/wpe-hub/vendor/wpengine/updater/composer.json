@@ -1,0 +1,15 @@
+{
+    "name": "wpengine/updater",
+    "description": "Shared Extend updater library (PIS-backed update checks) for WordPress plugins.",
+    "type": "library",
+    "license": "proprietary",
+    "version": "1.3.2",
+    "autoload": {
+        "files": [
+            "updater-loader.php"
+        ]
+    },
+    "require": {
+        "php": "^7.4 || ^8.0"
+    }
+}

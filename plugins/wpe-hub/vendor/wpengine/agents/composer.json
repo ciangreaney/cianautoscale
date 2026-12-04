@@ -1,0 +1,32 @@
+{
+    "name": "wpengine/agents",
+    "description": "Shared WP Engine Agents library: create, read, update, and delete managed agents via the AI Gateway REST API, with knowledge-base grounding support.",
+    "type": "library",
+    "license": "proprietary",
+    "version": "0.3.2",
+    "autoload": {
+        "psr-4": {
+            "WPE\\AI\\Agents\\": "src/"
+        },
+        "files": [
+            "agents-loader.php"
+        ]
+    },
+    "require": {
+        "php": "^7.4 || ^8.0",
+        "wpengine/auth": "^1.8"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^9.6",
+        "yoast/phpunit-polyfills": "^4.0"
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "config": {
+        "sort-packages": true,
+        "platform": {
+            "php": "7.4"
+        }
+    }
+}

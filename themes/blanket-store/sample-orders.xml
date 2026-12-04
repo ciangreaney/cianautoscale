@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<orders>
+    <order>
+        <order_id>1001</order_id>
+        <order_date>2024-03-15 10:30:45</order_date>
+        <status>completed</status>
+        <customer>
+            <first_name>John</first_name>
+            <last_name>Smith</last_name>
+            <email>john.smith@example.com</email>
+            <phone>555-0123</phone>
+        </customer>
+        <billing>
+            <address_1>123 Main St</address_1>
+            <city>Dublin</city>
+            <postcode>D01 AB12</postcode>
+            <country>IE</country>
+        </billing>
+        <items>
+            <item>
+                <product_id>1</product_id>
+                <name>Luxury Wool Blanket</name>
+                <quantity>2</quantity>
+                <price>79.99</price>
+            </item>
+        </items>
+        <total>159.98</total>
+    </order>
+    <order>
+        <order_id>1002</order_id>
+        <order_date>2024-03-14 15:20:30</order_date>
+        <status>completed</status>
+        <customer>
+            <first_name>Mary</first_name>
+            <last_name>Murphy</last_name>
+            <email>mary.murphy@example.com</email>
+            <phone>555-0124</phone>
+        </customer>
+        <billing>
+            <address_1>45 High Street</address_1>
+            <city>Cork</city>
+            <postcode>T12 XY45</postcode>
+            <country>IE</country>
+        </billing>
+        <items>
+            <item>
+                <product_id>2</product_id>
+                <name>Fleece Throw Blanket</name>
+                <quantity>1</quantity>
+                <price>49.99</price>
+            </item>
+        </items>
+        <total>49.99</total>
+    </order>
+    <order>
+        <order_id>1003</order_id>
+        <order_date>2024-03-13 09:15:20</order_date>
+        <status>processing</status>
+        <customer>
+            <first_name>Sarah</first_name>
+            <last_name>O'Brien</last_name>
+            <email>sarah.obrien@example.com</email>
+            <phone>555-0125</phone>
+        </customer>
+        <billing>
+            <address_1>78 Church Lane</address_1>
+            <city>Galway</city>
+            <postcode>H91 CD34</postcode>
+            <country>IE</country>
+        </billing>
+        <items>
+            <item>
+                <product_id>3</product_id>
+                <name>Cotton Blanket Set</name>
+                <quantity>3</quantity>
+                <price>89.99</price>
+            </item>
+        </items>
+        <total>269.97</total>
+    </order>
+    <order>
+        <order_id>1004</order_id>
+        <order_date>2024-03-12 14:45:10</order_date>
+        <status>completed</status>
+        <customer>
+            <first_name>Michael</first_name>
+            <last_name>Kelly</last_name>
+            <email>michael.kelly@example.com</email>
+            <phone>555-0126</phone>
+        </customer>
+        <billing>
+            <address_1>92 River View</address_1>
+            <city>Limerick</city>
+            <postcode>V94 EF67</postcode>
+            <country>IE</country>
+        </billing>
+        <items>
+            <item>
+                <product_id>4</product_id>
+                <name>Weighted Blanket</name>
+                <quantity>1</quantity>
+                <price>129.99</price>
+            </item>
+        </items>
+        <total>129.99</total>
+    </order>
+    <order>
+        <order_id>1005</order_id>
+        <order_date>2024-03-11 11:30:00</order_date>
+        <status>completed</status>
+        <customer>
+            <first_name>Emma</first_name>
+            <last_name>Walsh</last_name>
+            <email>emma.walsh@example.com</email>
+            <phone>555-0127</phone>
+        </customer>
+        <billing>
+            <address_1>15 Sea View</address_1>
+            <city>Waterford</city>
+            <postcode>X91 GH89</postcode>
+            <country>IE</country>
+        </billing>
+        <items>
+            <item>
+                <product_id>5</product_id>
+                <name>Merino Wool Blanket</name>
+                <quantity>2</quantity>
+                <price>149.99</price>
+            </item>
+        </items>
+        <total>299.98</total>
+    </order>
+    <order>
+        <order_id>1006</order_id>
+        <order_date>2024-03-10 16:20:15</order_date>
+        <status>processing</status>
+        <customer>
+            <first_name>David</first_name>
+            <last_name>Ryan</last_name>
+            <email>david.ryan@example.com</email>
+            <phone>555-0128</phone>
+        </customer>
+        <billing>
+            <address_1>33 Mountain View</address_1>
+            <city>Kilkenny</city>
+            <postcode>R95 IJ12</postcode>
+            <country>IE</country>
+        </billing>
+        <items>
+            <item>
+                <product_id>1</product_id>
+                <name>Luxury Wool Blanket</name>
+                <quantity>1</quantity>
+                <price>79.99</price>
+            </item>
+            <item>
+                <product_id>2</product_id>
+                <name>Fleece Throw Blanket</name>
+                <quantity>1</quantity>
+                <price>49.99</price>
+            </item>
+        </items>
+        <total>129.98</total>
+    </order>
+    <order>
+        <order_id>1007</order_id>
+        <order_date>2024-03-09 13:10:25</order_date>
+        <status>completed</status>
+        <customer>
+            <first_name>Lisa</first_name>
+            <last_name>McCarthy</last_name>
+            <email>lisa.mccarthy@example.com</email>
+            <phone>555-0129</phone>
+        </customer>
+        <billing>
+            <address_1>67 Park Road</address_1>
+            <city>Sligo</city>
+            <postcode>F91 KL34</postcode>
+            <country>IE</country>
+        </billing>
+        <items>
+            <item>
+                <product_id>3</product_id>
+                <name>Cotton Blanket Set</name>
+                <quantity>2</quantity>
+                <price>89.99</price>
+            </item>
+        </items>
+        <total>179.98</total>
+    </order>
+    <order>
+        <order_id>1008</order_id>
+        <order_date>2024-03-08 10:05:30</order_date>
+        <status>completed</status>
+        <customer>
+            <first_name>James</first_name>
+            <last_name>O'Connor</last_name>
+            <email>james.oconnor@example.com</email>
+            <phone>555-0130</phone>
+        </customer>
+        <billing>
+            <address_1>21 Castle Street</address_1>
+            <city>Dundalk</city>
+            <postcode>A91 MN56</postcode>
+            <country>IE</country>
+        </billing>
+        <items>
+            <item>
+                <product_id>4</product_id>
+                <name>Weighted Blanket</name>
+                <quantity>1</quantity>
+                <price>129.99</price>
+            </item>
+            <item>
+                <product_id>5</product_id>
+                <name>Merino Wool Blanket</name>
+                <quantity>1</quantity>
+                <price>149.99</price>
+            </item>
+        </items>
+        <total>279.98</total>
+    </order>
+    <order>
+        <order_id>1009</order_id>
+        <order_date>2024-03-07 17:40:50</order_date>
+        <status>processing</status>
+        <customer>
+            <first_name>Amy</first_name>
+            <last_name>Byrne</last_name>
+            <email>amy.byrne@example.com</email>
+            <phone>555-0131</phone>
+        </customer>
+        <billing>
+            <address_1>89 Garden Avenue</address_1>
+            <city>Drogheda</city>
+            <postcode>D91 OP78</postcode>
+            <country>IE</country>
+        </billing>
+        <items>
+            <item>
+                <product_id>2</product_id>
+                <name>Fleece Throw Blanket</name>
+                <quantity>3</quantity>
+                <price>49.99</price>
+            </item>
+        </items>
+        <total>149.97</total>
+    </order>
+    <order>
+        <order_id>1010</order_id>
+        <order_date>2024-03-06 12:25:40</order_date>
+        <status>completed</status>
+        <customer>
+            <first_name>Peter</first_name>
+            <last_name>Doyle</last_name>
+            <email>peter.doyle@example.com</email>
+            <phone>555-0132</phone>
+        </customer>
+        <billing>
+            <address_1>55 Beach Road</address_1>
+            <city>Bray</city>
+            <postcode>A98 QR90</postcode>
+            <country>IE</country>
+        </billing>
+        <items>
+            <item>
+                <product_id>1</product_id>
+                <name>Luxury Wool Blanket</name>
+                <quantity>1</quantity>
+                <price>79.99</price>
+            </item>
+            <item>
+                <product_id>3</product_id>
+                <name>Cotton Blanket Set</name>
+                <quantity>1</quantity>
+                <price>89.99</price>
+            </item>
+            <item>
+                <product_id>5</product_id>
+                <name>Merino Wool Blanket</name>
+                <quantity>1</quantity>
+                <price>149.99</price>
+            </item>
+        </items>
+        <total>319.97</total>
+    </order>
+</orders> 

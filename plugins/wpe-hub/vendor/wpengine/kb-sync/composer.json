@@ -1,0 +1,32 @@
+{
+    "name": "wpengine/kb-sync",
+    "description": "Shared WP Engine Knowledge Base sync library: connect, index, and sync WordPress content to the managed Knowledge Base REST API.",
+    "type": "library",
+    "license": "proprietary",
+    "version": "0.2.2",
+    "autoload": {
+        "psr-4": {
+            "WPE\\AI\\KnowledgeBase\\Sync\\": "src/"
+        },
+        "files": [
+            "kb-sync-loader.php"
+        ]
+    },
+    "require": {
+        "php": "^7.4 || ^8.0",
+        "wpengine/auth": "^1.8"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^9.6",
+        "yoast/phpunit-polyfills": "^4.0"
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "config": {
+        "sort-packages": true,
+        "platform": {
+            "php": "7.4"
+        }
+    }
+}

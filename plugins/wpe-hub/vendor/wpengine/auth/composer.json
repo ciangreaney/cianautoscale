@@ -1,0 +1,18 @@
+{
+    "name": "wpengine/auth",
+    "description": "Shared Extend auth library (OAuth, registration, crypto) for WordPress plugins.",
+    "type": "library",
+    "license": "proprietary",
+    "version": "1.8.1",
+    "autoload": {
+        "psr-4": {
+            "WPE\\AI\\Auth\\": "src/"
+        },
+        "files": [
+            "auth-loader.php"
+        ]
+    },
+    "require": {
+        "php": "^7.4 || ^8.0"
+    }
+}
