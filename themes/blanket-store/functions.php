@@ -422,3 +422,4 @@ function add_test_payment_notice() {
     }
 }
 add_action('woocommerce_before_checkout_form', 'add_test_payment_notice'); 
+//testing
